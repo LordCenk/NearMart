@@ -1,0 +1,48 @@
+# Node / Client
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Java / Backend
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env*.local
+.env.*
+!.env.example
+
+.claude/
+
+# Flutter / Mobile
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub/
+.pub-cache/
+build/
+coverage/
+local.properties
+.gradle/
+*.keystore
+*.jks
+*.iml
+

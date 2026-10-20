@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-bg: var(--accent-bg);
+  --color-accent-border: var(--accent-border);
+  --color-border: var(--border);
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+  --color-text-h: var(--text-h);
+  --color-code-bg: var(--code-bg);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+
+  /* Bumped from Tailwind's defaults (6px/8px) — cascades a more rounded,
+   * "quick commerce" look across every card/button/input in the app, since
+   * rounded-md/rounded-lg are the only radius utilities used anywhere. */
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+:root {
+  --text: #64748b;
+  --text-h: #0f172a;
+  --bg: #fff;
+  --page-bg: #f8fafc;
+  --border: #e2e8f0;
+  --code-bg: #f1f5f9;
+  --accent: #6c5ce7;
+  --accent-hover: #5a4ad1;
+  --accent-dark: #4834d4;
+  --accent-bg: #f3e8ff;
+  --accent-border: rgba(108, 92, 231, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #94a3b8;
+    --text-h: #f1f5f9;
+    --bg: #14151d;
+    --page-bg: #0a0b10;
+    --border: #2d3348;
+    --code-bg: #1e2130;
+    --accent: #a78bfa;
+    --accent-hover: #8b5cf6;
+    --accent-dark: #6d28d9;
+    --accent-bg: rgba(167, 139, 250, 0.15);
+    --accent-border: rgba(167, 139, 250, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+/*
+ * Wrapped in Tailwind's "base" layer (its documented pattern for coexisting with
+ * pre-existing hand-written CSS): per the CSS Cascade Layers spec, unlayered author
+ * CSS always beats layered CSS regardless of specificity, so without this an
+ * unmigrated global rule like `h1 { font-size: 56px }` would silently override a
+ * Tailwind utility like `text-[28px]` on a migrated page's <h1>, since Tailwind
+ * utilities live in `@layer utilities`. Wrapping these in `@layer base` restores
+ * normal layer-order + specificity behavior between the two.
+ */
+@layer base {
+  body {
+    margin: 0;
+    background: var(--page-bg);
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--heading);
+    font-weight: 500;
+    color: var(--text-h);
+  }
+
+  h1 {
+    font-size: 56px;
+    letter-spacing: -1.68px;
+    margin: 32px 0;
+    @media (max-width: 1024px) {
+      font-size: 36px;
+      margin: 20px 0;
+    }
+  }
+  h2 {
+    font-size: 24px;
+    line-height: 118%;
+    letter-spacing: -0.24px;
+    margin: 0 0 8px;
+    @media (max-width: 1024px) {
+      font-size: 20px;
+    }
+  }
+  p {
+    margin: 0;
+  }
+
+  code,
+  .counter {
+    font-family: var(--mono);
+    display: inline-flex;
+    border-radius: 4px;
+    color: var(--text-h);
+  }
+
+  code {
+    font-size: 15px;
+    line-height: 135%;
+    padding: 4px 8px;
+    background: var(--code-bg);
+  }
+}
