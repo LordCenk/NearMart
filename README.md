@@ -1,4 +1,4 @@
-# 🛍️ Nearmart — Hyperlocal Quick-Commerce Platform
+# 🛍️ Nearmart — Hyperlocal Quick-Commerce Platform(Java Backend Used)
 
 [![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2.4-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)](https://spring.io/projects/spring-boot)
